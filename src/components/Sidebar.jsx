@@ -1,3 +1,4 @@
+import Logo from './Logo'
 import { NavLink } from 'react-router-dom'
 import BottomTabs from './BottomTabs'
 
@@ -13,7 +14,7 @@ export default function Sidebar() {
   return (
     <>
       <aside className="hidden md:block md:w-56 md:min-h-screen shrink-0 border-r border-neutral-800 bg-black p-4">
-        <div className="mb-8 text-sm font-bold uppercase tracking-wide">Athletic <span className="text-lime-400">Formula</span></div>
+        <div className="mb-8"><Logo className="h-9" /></div>
         <nav aria-label="Coach menu" className="flex flex-col gap-1">
           {coachLinks.map(([to, label, end]) => (
             <NavLink key={to} to={to} end={end}

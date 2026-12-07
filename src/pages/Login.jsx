@@ -1,3 +1,4 @@
+import Logo from '../components/Logo'
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
@@ -37,7 +38,7 @@ export default function Login() {
   return (
     <div className="min-h-screen grid place-items-center p-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4">
-        <h1 className="text-2xl font-bold uppercase tracking-wide">Athletic <span className="text-lime-400">Formula</span></h1>
+        <h1 className="flex justify-center pb-2"><Logo variant="full" className="h-32" /></h1>
         <p className="text-neutral-400 text-sm">{isSignUp ? 'Clients: use the email your coach registered for you.' : 'Sign in to your account.'}</p>
         {isSignUp && <label className="block text-sm">Full name<input className="input" required value={form.name} onChange={set('name')} /></label>}
         <label className="block text-sm">Email<input className="input" type="email" autoComplete="email" required value={form.email} onChange={set('email')} /></label>
