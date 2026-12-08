@@ -1,5 +1,5 @@
 // Athletic Formula service worker: caches the app shell only. Coaching data always comes live from the network.
-const CACHE = 'af-shell-v1'
+const CACHE = 'af-shell-v2'
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/icon-192.png'])).then(() => self.skipWaiting()))
@@ -31,4 +31,22 @@ self.addEventListener('fetch', (event) => {
       return res
     })))
   }
+})
+
+// ---------- phone notifications ----------
+self.addEventListener('push', (event) => {
+  let data = {}
+  try { data = event.data ? event.data.json() : {} } catch { data = { title: 'Athletic Formula', body: event.data ? event.data.text() : '' } }
+  event.waitUntil(self.registration.showNotification(data.title || 'Athletic Formula', {
+    body: data.body || '', icon: '/icon-192.png', badge: '/favicon.png', data: { url: data.url || '/client' }, tag: data.url || 'af',
+  }))
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  const url = event.notification.data?.url || '/client'
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    for (const c of list) if ('focus' in c) { c.navigate(url).catch(() => {}); return c.focus() }
+    return self.clients.openWindow(url)
+  }))
 })

@@ -13,7 +13,7 @@ Stack: React + Vite + Tailwind, Supabase (login, database, Row Level Security, f
 2. In the folder: `npm install`
 3. Supabase (supabase.com) > create a project, then:
    - SQL Editor: paste ALL of `supabase/all-in-one.sql` and Run (once).
-     Already ran phases 1 to 5 earlier? Run `supabase/phase6.sql`, then `supabase/phase7.sql` (it converts your existing
+     Already ran phases 1 to 5 earlier? Run `supabase/phase6.sql`, then `supabase/phase7.sql` and `supabase/phase8.sql` (it converts your existing
      weekday programmes to Day 1, Day 2... automatically, nothing is lost).
      IMPORTANT: also replace your whole `src` folder, not just some files.
    - Authentication > Users > Add user: your email + password, tick Auto Confirm.
@@ -79,3 +79,24 @@ Clients get a bell in the top bar (with an unread count) and a Notifications pag
 - Coach adds a week or a day to a live programme: "A new week was added" / "Week N was updated".
 - After each finished workout: "2 workouts left this week", then "1 workout left", then "Week complete".
 - Once a day, when the client opens the app, while workouts are still open: "3 workouts left this week".
+
+## Phone notifications (phase 8) - one-time setup
+Notifications then arrive on the client's phone even when the app is closed. Clients turn them on once
+(Notifications page > "Turn on"). Needs Supabase + Node on your computer.
+
+1. SQL Editor: run `supabase/phase8.sql`.
+2. In the project folder, make your VAPID keys (the app's notification ID card):
+   `npx web-push generate-vapid-keys`   (copy both keys)
+3. Put the PUBLIC key in `.env.local` as `VITE_VAPID_PUBLIC_KEY=...`, and add the same variable in Vercel > Settings > Environment Variables, then redeploy.
+4. Install the Supabase CLI (`npm i -g supabase`), then in the project folder:
+   - `supabase login` and `supabase link --project-ref YOUR-PROJECT-REF`
+   - `supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... VAPID_SUBJECT=mailto:you@example.com`
+   - `supabase functions deploy send-push`
+5. Supabase dashboard > Database > Webhooks > Create: table `notifications`, event `Insert`,
+   type "Supabase Edge Functions", function `send-push`. Save.
+6. Daily reminders without the client opening the app (optional): Database > Extensions > enable `pg_cron`, then in the SQL Editor run
+   `select cron.schedule('daily-workout-reminders', '30 3 * * *', $$select public.create_all_reminders()$$);`
+   (03:30 UTC = 9:00 AM India time. Change the time if you like.)
+
+On iPhone (iOS 16.4+): the client must first Add to Home Screen, open the app from that icon, then tap "Turn on".
+Android/Chrome works straight from the browser. Never put the VAPID PRIVATE key in the app or in `.env.local`.

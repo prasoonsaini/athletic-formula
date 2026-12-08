@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import PushToggle from '../components/PushToggle'
 import { supabase } from '../lib/supabase'
 import { useQuery } from '../lib/useQuery'
 
@@ -28,6 +29,7 @@ export default function Notifications() {
         <h1 className="text-2xl font-bold">Notifications</h1>
         {unread > 0 && <button className="btn-ghost !py-1" onClick={markAll}>Mark all read</button>}
       </div>
+      <PushToggle />
       {!data.length ? <p className="card text-neutral-400">Nothing yet. You will see new weeks and workout reminders here.</p>
         : <ul className="space-y-2">{data.map((n) => (
             <li key={n.id}>
