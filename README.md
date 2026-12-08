@@ -13,7 +13,7 @@ Stack: React + Vite + Tailwind, Supabase (login, database, Row Level Security, f
 2. In the folder: `npm install`
 3. Supabase (supabase.com) > create a project, then:
    - SQL Editor: paste ALL of `supabase/all-in-one.sql` and Run (once).
-     Already ran phases 1 to 5 earlier? Run `supabase/phase6.sql`, then `supabase/phase7.sql` and `supabase/phase8.sql` (it converts your existing
+     Already ran phases 1 to 5 earlier? Run `supabase/phase6.sql`, then `supabase/phase7.sql`, `phase8.sql` and `phase9.sql` (it converts your existing
      weekday programmes to Day 1, Day 2... automatically, nothing is lost).
      IMPORTANT: also replace your whole `src` folder, not just some files.
    - Authentication > Users > Add user: your email + password, tick Auto Confirm.
@@ -100,3 +100,8 @@ Notifications then arrive on the client's phone even when the app is closed. Cli
 
 On iPhone (iOS 16.4+): the client must first Add to Home Screen, open the app from that icon, then tap "Turn on".
 Android/Chrome works straight from the browser. Never put the VAPID PRIVATE key in the app or in `.env.local`.
+
+## Shared exercise library (phase 9)
+`supabase/phase9.sql` adds 67 starter exercises (name, category, YouTube link) that every coach sees, including coaches added later.
+They show a "Shared" tag, can be used in any programme, and cannot be edited or deleted from the app. "Make my own copy" gives a coach an editable version.
+To add more shared exercises later, add rows with `is_shared = true` and `coach_id = null` in the SQL Editor (or send me the updated sheet).
