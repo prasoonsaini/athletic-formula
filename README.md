@@ -13,7 +13,7 @@ Stack: React + Vite + Tailwind, Supabase (login, database, Row Level Security, f
 2. In the folder: `npm install`
 3. Supabase (supabase.com) > create a project, then:
    - SQL Editor: paste ALL of `supabase/all-in-one.sql` and Run (once).
-     Already ran phases 1 to 5 earlier? Run only `supabase/phase6.sql` (it converts your existing
+     Already ran phases 1 to 5 earlier? Run `supabase/phase6.sql`, then `supabase/phase7.sql` (it converts your existing
      weekday programmes to Day 1, Day 2... automatically, nothing is lost).
      IMPORTANT: also replace your whole `src` folder, not just some files.
    - Authentication > Users > Add user: your email + password, tick Auto Confirm.
@@ -72,3 +72,10 @@ Authentication > SMTP Settings. Creating logins with "Add user" needs no email.
 - Assigning picks a start date. Week 1 is the 7 days from that date, Week 2 the next 7, and so on.
   The client does a week's days in any order, on any day inside that week.
 - A workout counts as missed only after its whole week has ended (one missed workout never marks a client as failing).
+
+## Notifications (phase 7)
+Clients get a bell in the top bar (with an unread count) and a Notifications page. They are in-app only, not phone push or email.
+- Coach assigns a programme: "New programme".
+- Coach adds a week or a day to a live programme: "A new week was added" / "Week N was updated".
+- After each finished workout: "2 workouts left this week", then "1 workout left", then "Week complete".
+- Once a day, when the client opens the app, while workouts are still open: "3 workouts left this week".

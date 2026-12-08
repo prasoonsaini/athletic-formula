@@ -1,3 +1,4 @@
+import Notifications from './pages/Notifications'
 import { lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
@@ -42,6 +43,7 @@ export default function App() {
             <Route path="/client" element={<ProtectedRoute role="client"><ClientLayout /></ProtectedRoute>}>
               <Route index element={<ClientDashboard />} />
               <Route path="history" element={<History />} />
+              <Route path="notifications" element={<Notifications />} />
               <Route path="profile" element={<MyProfile />} />
               <Route path="workout/:id" element={<Workout isClient />} />
             </Route>
