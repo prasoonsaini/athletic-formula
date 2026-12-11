@@ -40,7 +40,7 @@ function Builder({ id }) {
     await flush()
     const result = await change()
     setError(result?.error?.message ?? '')
-    await programme.reload()
+    await Promise.all([programme.reload(), library.reload()])
     setBusy(false)
     return result
   }

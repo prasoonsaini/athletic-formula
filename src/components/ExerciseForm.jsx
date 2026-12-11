@@ -46,12 +46,12 @@ export default function ExerciseForm({ exercise, onDone, onCancel }) {
       <h2 className="font-semibold md:col-span-2">{exercise ? 'Edit exercise' : 'New exercise'}</h2>
       <Field label="Exercise name" required pattern=".*\S.*" {...bind('name')} />
       <Field label="Movement category" options={categories} {...bind('category')} />
-      <Field label="YouTube or other video link" type="url" {...bind('video_url')} />
-      <label className="block text-sm">Or upload a video (MP4, MOV, WebM, max 50 MB)
+      <Field label="YouTube or other video link (optional)" type="url" {...bind('video_url')} />
+      <label className="block text-sm">Or upload a video (optional, MP4, MOV, WebM, max 50 MB)
         <input className="input" type="file" accept="video/mp4,video/quicktime,video/webm" onChange={(e) => setFile(e.target.files[0] ?? null)} />
       </label>
       {exercise?.video_path && !file && <label className="text-sm md:col-span-2"><input type="checkbox" checked={remove} onChange={(e) => setRemove(e.target.checked)} /> Remove the uploaded video</label>}
-      <p className="text-xs text-neutral-400 md:col-span-2">An uploaded video is shown instead of the link.</p>
+      <p className="text-xs text-neutral-400 md:col-span-2">Videos are optional. An uploaded video is shown instead of the link.</p>
       <Field label="Equipment required" wide {...bind('equipment')} />
       <Field label="Execution instructions" area {...bind('instructions')} />
       <Field label="Coaching cues" area {...bind('coaching_cues')} />
